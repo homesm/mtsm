@@ -1,0 +1,13 @@
+{
+  "name": "mtsm-testdevice",
+  "private": true,
+  "description": "A Matter test device built with matter.js, for trying mtsm without hardware",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "start": "node testdevice.mjs"
+  },
+  "dependencies": {
+    "@matter/main": "0.18.0"
+  }
+}

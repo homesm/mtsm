@@ -1,0 +1,118 @@
+[package]
+name = "mtsm"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "GPL-3.0-or-later"
+description = "Matter system manager: a Matter controller for Wi-Fi, Ethernet and Thread devices"
+publish = false
+default-run = "mtsm"
+
+[workspace]
+resolver = "3"
+members = ["crates/mtsm-tlv", "crates/mtsm-crypto", "crates/mtsm-model", "crates/mtsm-proto", "crates/mtsm-discovery", "crates/mtsm-stack"]
+# Built as such but never linted or tested with the workspace: HomeSM's crates (homesm-kit/README.md).
+exclude = ["homesm-kit"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "GPL-3.0-or-later"
+publish = false
+
+# Every direct dependency is listed in docs/dependencies.md with its reason. Versions follow
+# HomeSM's workspace where both use a crate, so the module build links one copy of each.
+[workspace.dependencies]
+mtsm-tlv = { path = "crates/mtsm-tlv" }
+mtsm-crypto = { path = "crates/mtsm-crypto" }
+mtsm-model = { path = "crates/mtsm-model" }
+mtsm-proto = { path = "crates/mtsm-proto" }
+mtsm-discovery = { path = "crates/mtsm-discovery" }
+mtsm-stack = { path = "crates/mtsm-stack" }
+tokio = { version = "1.54", default-features = false, features = ["rt", "macros", "net", "io-util", "sync", "time", "signal", "fs"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+tracing = { version = "0.1.44", default-features = false, features = ["std"] }
+tracing-subscriber = { version = "0.3.23", default-features = false, features = ["fmt", "std", "ansi", "env-filter"] }
+getrandom = "0.4"
+socket2 = { version = "0.6.5", features = ["all"] }
+sha2 = { version = "0.11", default-features = false }
+hmac = { version = "0.13", default-features = false }
+hkdf = { version = "0.13", default-features = false }
+pbkdf2 = { version = "0.13", default-features = false, features = ["hmac"] }
+aes = { version = "0.9", default-features = false }
+ccm = { version = "0.6", default-features = false }
+p256 = { version = "0.14", default-features = false, features = ["arithmetic", "ecdsa", "ecdh", "std"] }
+base64 = "0.23"
+zbus = { version = "6.10", default-features = false, features = ["tokio"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+await_holding_lock = "deny"
+
+[lints]
+workspace = true
+
+[features]
+default = ["ui", "mqtt"]
+ui = []
+mqtt = ["dep:rumqttc"]
+# The `module` role: mtsm as HomeSM's Matter module (docs/homesm-module.md). HomeSM's
+# crates are the copies in homesm-kit/ (its README.md).
+homesm-module = ["dep:homesm-modkit", "dep:homesm-protocol", "dep:homesm-base"]
+
+[dependencies]
+mtsm-tlv.workspace = true
+mtsm-crypto.workspace = true
+mtsm-model.workspace = true
+mtsm-proto.workspace = true
+mtsm-discovery.workspace = true
+mtsm-stack.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+getrandom.workspace = true
+base64.workspace = true
+sha2.workspace = true
+axum = { version = "0.8.9", default-features = false, features = ["http1", "json", "ws", "tokio", "query"] }
+rusqlite = { version = "0.41", features = ["bundled"] }
+toml = { version = "0.9", default-features = false, features = ["parse", "serde", "display"] }
+argon2 = { version = "0.6", default-features = false, features = ["alloc"] }
+futures-util = { version = "0.3.34", default-features = false, features = ["std", "sink"] }
+rumqttc = { version = "0.25", default-features = false, optional = true }
+qrcode = { version = "0.14.1", default-features = false }
+homesm-modkit = { path = "homesm-kit/crates/homesm-modkit", optional = true }
+homesm-protocol = { path = "homesm-kit/crates/homesm-protocol", optional = true }
+homesm-base = { path = "homesm-kit/crates/homesm-base", optional = true }
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { version = "1.54", features = ["test-util", "rt-multi-thread"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
+
+# Size-optimised: on an SMHUB the resident code is also what stays in memory.
+[profile.module]
+inherits = "release"
+opt-level = "s"
+lto = "fat"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+opt-level = 1

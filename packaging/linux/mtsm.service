@@ -1,0 +1,25 @@
+[Unit]
+Description=mtsm, the Matter system manager
+Documentation=https://github.com/homesm/mtsm
+After=network-online.target bluetooth.service
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/mtsm serve --config /etc/mtsm/mtsm.toml
+Restart=on-failure
+RestartSec=5
+# Its memory stays small; the cap keeps a fault from taking the machine.
+MemoryMax=256M
+StateDirectory=mtsm
+# The networks' keys and the passwords are for mtsm alone.
+StateDirectoryMode=0700
+UMask=0077
+ProtectSystem=strict
+ProtectHome=true
+# The settings page saves /etc/mtsm/mtsm.toml.
+ReadWritePaths=/var/lib/mtsm -/etc/mtsm
+PrivateTmp=true
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

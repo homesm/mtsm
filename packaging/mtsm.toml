@@ -1,0 +1,27 @@
+# mtsm's configuration (docs/running.md lists every key).
+schema_version = 1
+data_dir = "/var/lib/mtsm"
+
+[api]
+listen = "0.0.0.0:5580"
+ui = true
+# The WebSocket Home Assistant's Matter integration connects to (ws://<host>:5580/ws).
+matter_server = true
+open_access = false
+
+[matter]
+udp_port = 5541
+fabric_label = "mtsm"
+attestation = "warn"
+country = "XX"
+bluetooth = true
+
+[mqtt]
+enabled = false
+broker = "127.0.0.1:1883"
+base_topic = "mtsm"
+discovery = true
+discovery_prefix = "homeassistant"
+
+[log]
+level = "info"

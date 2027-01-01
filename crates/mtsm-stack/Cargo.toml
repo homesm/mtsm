@@ -1,0 +1,24 @@
+[package]
+name = "mtsm-stack"
+description = "mtsm: the Matter controller: transport, sessions, MRP, PASE, CASE, interaction model, commissioning, nodes"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+mtsm-tlv.workspace = true
+mtsm-proto.workspace = true
+mtsm-crypto.workspace = true
+mtsm-model.workspace = true
+mtsm-discovery.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+socket2.workspace = true
+
+[dev-dependencies]
+tokio = { version = "1.54", features = ["test-util", "rt-multi-thread", "macros"] }
+
+[lints]
+workspace = true
