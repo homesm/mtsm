@@ -1,0 +1,31 @@
+[package]
+name = "mtsm-discovery"
+description = "mtsm: Matter setup payloads, DNS-SD/mDNS discovery, BTP and the BlueZ BLE central"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+mtsm-tlv.workspace = true
+tokio.workspace = true
+socket2.workspace = true
+tracing.workspace = true
+getrandom.workspace = true
+# Interface list (names, indexes, addresses) on Linux, the BSDs and Windows without unsafe code
+# of our own: getifaddrs/GetAdaptersAddresses behind a small safe API (MIT OR BSD-3-Clause).
+# `link-local` keeps fe80:: addresses, so that an interface with only those still runs IPv6 mDNS.
+if-addrs = { version = "0.15", features = ["link-local"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus.workspace = true
+serde.workspace = true
+# `Stream::poll_next` for zbus' message streams (zbus already depends on it).
+futures-core = { version = "0.3.31", default-features = false }
+
+[dev-dependencies]
+tokio = { version = "1.54", features = ["test-util", "rt-multi-thread"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,27 @@
+{
+  "name": "mtsm-ui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The web UI of mtsm, HomeSM's Matter system manager",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:mock": "vite --mode mock",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build && node scripts/compress.mjs && node scripts/size-report.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@preact/signals": "2.11.4",
+    "preact": "10.29.8"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}
